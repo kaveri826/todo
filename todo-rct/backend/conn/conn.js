@@ -1,11 +1,16 @@
 const mongoose = require("mongoose");
 
-const conn = async (req,res) => {
-    await mongoose.connect("mongodb+srv://kaverikavya953_db_user:123456kaveri@cluster0.y50qpci.mongodb.net/").then(() => {
-        console.log("MongoDB connected");
-    }).catch((err) => {
-        console.log(err);
-        res.status(400).json({message: "Error connecting to MongoDB"});
-    });
-}
-conn();
+const conn = async () => {
+    try {
+        console.log(process.env.MONGO_URI);
+        await mongoose.connect(process.env.MONGO_URI);
+
+        console.log("MongoDB Connected");
+    } catch (err) {
+        console.error("MongoDB Connection Error:");
+        console.error(err);
+        process.exit(1);
+    }
+};
+
+module.exports = conn;
